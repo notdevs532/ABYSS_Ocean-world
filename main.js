@@ -19,4 +19,12 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 const container =  document.getElementById("scene-container");
 container.appendChild(renderer.domElement);
 
+
+const sphere =  new THREE.SphereGeometry(1,32,32);
+const material =  new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const mesh =  new THREE.Mesh(sphere, material);
+mesh.position.set(0, 0, 0);
+scene.add(mesh);
+
+
 renderer.render(scene, camera);
