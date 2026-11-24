@@ -33,14 +33,31 @@ orbitControls.update();
 const container =  document.getElementById("scene-container");
 container.appendChild(renderer.domElement);
 
+scene.background = new THREE.Color(0x001b2e);
+
 const Light = new THREE.DirectionalLight(0xffffff, 2);
 Light.position.set(5, 10, 5);
 scene.add(Light);
+
+const ambientLight = new THREE.AmbientLight(0xfffff, 1);
+scene.add(ambientLight);
+
+
+const floorGeometry = new THREE.PlaneGeometry(100, 100);
+const floorMaterial = new THREE.MeshStandardMaterial({ color : 0xA88F59});
+const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+const fog = new THREE.Fog(0x001b2e,10, 80);
+scene.add(fog);
 
 loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
     const submarine = gltf.scene;
 
     scene.add(submarine);
+    submarine.scale.set(1,1,1);
+    submarine.postion.set(0, 0, 0);
 
 });
 
