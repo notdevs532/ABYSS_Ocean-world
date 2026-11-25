@@ -42,14 +42,25 @@ scene.add(Light);
 const ambientLight = new THREE.AmbientLight(0xfffff, 1);
 scene.add(ambientLight);
 
+loader.load("underwater-reef/model.glb", (gltf) => {
+    const terrian = gltf.scene;
+     terrian.scale.set(10,10,10);
+    scene.add(terrian);
 
-const floorGeometry = new THREE.PlaneGeometry(100, 100);
-const floorMaterial = new THREE.MeshStandardMaterial({ color : 0xA88F59});
-const floor = new THREE.Mesh(floorGeometry, floorMaterial);
-floor.rotation.x = -Math.PI / 2;
-scene.add(floor);
+});
 
-const fog = new THREE.Fog(0x001b2e,10, 80);
+loader.load("underwater-reef/model (1).glb", (gltf) => {
+    const terrian2 = gltf.scene;
+    terrian2.scale.set(10,10,10);
+    terrian2.position.set(20,-39, 20);
+    terrian2.rotation.y = Math.PI / 2;
+    scene.add(terrian2);
+});
+
+
+
+
+const fog = new THREE.Fog(0x001b2e,5, 40);
 scene.add(fog);
 
 loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
@@ -57,7 +68,8 @@ loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
 
     scene.add(submarine);
     submarine.scale.set(1,1,1);
-    submarine.postion.set(0, 0, 0);
+    submarine.position.set(0, 10, 0);
+
 
 });
 
