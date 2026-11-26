@@ -48,6 +48,11 @@ loader.load("underwater-reef/ABYSS_seafloor_terrain.glb", (gltf) => {
     mainfloor.traverse((child) => {
         if (child.isMesh) {
 
+            child.material = child.material.clone();
+            child.material.color.set(0xa6b5a0);
+            child.material.roughness = 1;
+
+
             const position = child.geometry.attributes.position;
     for(let i = 0 ; i < position.count; i++) {
 
@@ -111,38 +116,32 @@ loader.load("underwater-reef/ABYSS_seafloor_terrain.glb", (gltf) => {
 
 }
 
- scatterAsset("underwater-reef/sunken-coral-airplane.glb", 4, 1800, 2);
 
-    scatterAsset("underwater-reef/coral-garden-tile-kit.glb", 65,1400, 3);
+  scatterAsset("underwater-reef/coral-garden-tile-kit.glb", 65, 1400, 3);
 
-    scatterAsset("underwater-reef/coral-checkpoint-ring.glb", 4, 1400, 2.5);
+  scatterAsset("underwater-reef/coral-pearl-clam.glb", 12, 1000, 1.5);
 
-     scatterAsset("underwater-reef/coral-throne-room.glb", 4, 1400, 2.5);
+ scatterAsset("underwater-reef/glowing-sea-planets.glb", 8, 1000, 1.5);
 
-     scatterAsset("underwater-reef/coral-pearl-clam.glb", 4, 1400, 2.5);
+ scatterAsset("underwater-reef/sunken-coral-airplane.glb", 2, 1800, 2);
 
-     scatterAsset("underwater-reef/coral-squid-on-mast.glb", 4, 1400, 2.5);
+  scatterAsset("underwater-reef/coral-throne-room.glb", 1, 1400, 2.5);
 
-     scatterAsset("underwater-reef/glowing-sea-planets.glb", 4, 1400, 2.5);
+  scatterAsset("underwater-reef/mermaid-grotto.glb", 1, 1400, 2);
 
-      scatterAsset("underwater-low-poly-jellyfish-set.glb", 4, 1400, 2.5);
+  scatterAsset("underwater-reef/sunken-pirate-shipwreck.glb", 1, 1800, 2);
 
-       scatterAsset("underwater-reef/mermaid-grotto.glb", 4, 1400, 2.5);
+  scatterAsset("underwater-reef/sunken-temple-ruines.glb", 1, 1400, 2);
 
-        scatterAsset("underwater-reef/undersea-anchor-set.glb", 4, 1400, 2.5);
+scatterAsset("underwater-reef/undersea-submarine-dock.glb", 1, 1400, 2);
 
-         scatterAsset("underwater-reef/sunken-pirate-shipwreck.glb", 4, 1400, 2.5);
+scatterAsset("underwater-reef/undersea-anchor-set.glb", 5, 1200, 1.5);
 
-          scatterAsset("underwater-reef/sunken-temple-ruines.glb", 4, 1400, 2.5);
+scatterAsset("underwater-reef/sunken-treasure-set.glb", 8, 1200, 1.5);
 
-           scatterAsset("underwater-reef/sunken-treasure-set.glb", 4, 1400, 2.5);
+scatterAsset("underwater-reef/coral-checkpoint-ring.glb", 3, 1400, 2);
 
-            scatterAsset("underwater-reef/undersea-cave-tunnel-kit.glb", 4, 1400, 2.5);
-     
 
-             scatterAsset("underwater-reef/undersea-submarine-dock.glb", 4, 1400, 2.5);
-
-              scatterAsset("underwater-reef/undersea-volcano-vent.glb", 4, 1400, 2.5);
 });
 
 
