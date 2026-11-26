@@ -69,17 +69,84 @@ loader.load("underwater-reef/ABYSS_seafloor_terrain.glb", (gltf) => {
       child.geometry.computeVertexNormals();
         }
     });
-    mainfloor.position.set(0, 0, 0);
+
+    mainfloor.position.set(0, 100, 0);
     mainfloor.scale.set(10, 10, 10);
     scene.add(mainfloor);
 
-}  );   
+      mainfloor.updateMatrixWorld(true);
+
+      const raycaster = new THREE.Raycaster();
+
+      function scatterAsset(path, count, spread, baseScale) {
+
+        loader.load(path, (gltf) => {
+            const original = gltf.scene;
+
+            for (let i = 0; i < count; i++) {
+                const object = original.clone(true);
+                const x = (Math.random() - 0.5) * spread;
+                const z = (Math.random() - 0.5) * spread;
+                const size = baseScale * (0.8 + Math.random() * 0.4);
+
+                object.scale.multiplyScalar(size);
+                object.rotation.y = Math.random() * Math.PI * 2;
+
+                raycaster.set(
+                    new THREE.Vector3(x, 100000, z),
+                    new THREE.Vector3(0, -1, 0)
+                );
+
+                const hit = raycaster.intersectObject(mainfloor, true);
+                if (hit.length > 0) {
+                    object.position.set(x, hit[0].point.y, z);
+                    scene.add(object);
+                }
+            }
+
+            console.log("Loaded:", path);
+        }, undefined, (error) => {
+            console.error("Asset loading failed:", path, error);
+        });
+
+}
+
+ scatterAsset("underwater-reef/sunken-coral-airplane.glb", 4, 1800, 2);
+
+    scatterAsset("underwater-reef/coral-garden-tile-kit.glb", 65,1400, 3);
+
+    scatterAsset("underwater-reef/coral-checkpoint-ring.glb", 4, 1400, 2.5);
+
+     scatterAsset("underwater-reef/coral-throne-room.glb", 4, 1400, 2.5);
+
+     scatterAsset("underwater-reef/coral-pearl-clam.glb", 4, 1400, 2.5);
+
+     scatterAsset("underwater-reef/coral-squid-on-mast.glb", 4, 1400, 2.5);
+
+     scatterAsset("underwater-reef/glowing-sea-planets.glb", 4, 1400, 2.5);
+
+      scatterAsset("underwater-low-poly-jellyfish-set.glb", 4, 1400, 2.5);
+
+       scatterAsset("underwater-reef/mermaid-grotto.glb", 4, 1400, 2.5);
+
+        scatterAsset("underwater-reef/undersea-anchor-set.glb", 4, 1400, 2.5);
+
+         scatterAsset("underwater-reef/sunken-pirate-shipwreck.glb", 4, 1400, 2.5);
+
+          scatterAsset("underwater-reef/sunken-temple-ruines.glb", 4, 1400, 2.5);
+
+           scatterAsset("underwater-reef/sunken-treasure-set.glb", 4, 1400, 2.5);
+
+            scatterAsset("underwater-reef/undersea-cave-tunnel-kit.glb", 4, 1400, 2.5);
+     
+
+             scatterAsset("underwater-reef/undersea-submarine-dock.glb", 4, 1400, 2.5);
+
+              scatterAsset("underwater-reef/undersea-volcano-vent.glb", 4, 1400, 2.5);
+});
 
 
-
-
-
-scene.fog = new THREE.Fog(0x001b2e,100, 100);
+scene.fog = new THREE.Fog(0x001b2e,100, 1500);
 
 loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
     const submarine = gltf.scene;
