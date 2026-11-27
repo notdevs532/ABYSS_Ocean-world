@@ -88,26 +88,44 @@ loader.load("underwater-reef/ABYSS_seafloor_terrain.glb", (gltf) => {
 
       const raycaster = new THREE.Raycaster();
 
-      function scatterAsset(path, count, spread, baseScale) {
+
+function scatterAsset(path, count, spread, baseScale, centerX = 0, centerZ = 0) {
 
         loader.load(path, (gltf) => {
             const original = gltf.scene;
 
+
+            const  terrianBounds = new THREE.Box3().setFromObject(mainfloor);
+            const terrianSize = new THREE.Vector3();
+            terrianBounds.getSize(terrianSize);
+
             for (let i = 0; i < count; i++) {
                 const object = original.clone(true);
-                const x = (Math.random() - 0.5) * spread;
-                const z = (Math.random() - 0.5) * spread;
+
+                let x,  z;
+
+                if (centerX === 0 && centerZ === 0) {
+                  
+                    x = terrianBounds.min.x + Math.random() * terrianSize.x;
+                    z = terrianBounds.min.z + Math.random() * terrianSize.z;
+              
+                } else {
+                  x =  centerX +(Math.random() - 0.5) * spread;
+                 z = centerZ + (Math.random() - 0.5) * spread;
+                }
+              
                 const size = baseScale * (0.8 + Math.random() * 0.4);
 
                 object.scale.multiplyScalar(size);
                 object.rotation.y = Math.random() * Math.PI * 2;
 
                 raycaster.set(
-                    new THREE.Vector3(x, 100000, z),
+                    new THREE.Vector3(x, terrianBounds.max.y + 1000, z),
                     new THREE.Vector3(0, -1, 0)
                 );
 
                 const hit = raycaster.intersectObject(mainfloor, true);
+
                 if (hit.length > 0) {
                     object.position.set(x, hit[0].point.y, z);
                     scene.add(object);
@@ -122,29 +140,55 @@ loader.load("underwater-reef/ABYSS_seafloor_terrain.glb", (gltf) => {
 }
 
 
-  scatterAsset("underwater-reef/coral-garden-tile-kit.glb", 65, 1400, 3);
+scatterAsset("GLB/Rock_Cluster_Large.glb", 500, 15800, 8, 0, 0);
 
-  scatterAsset("underwater-reef/coral-pearl-clam.glb", 12, 1000, 1.5);
+scatterAsset("GLB/Staghorn_Coral.glb", 520, 15000, 8, 0, 0);
 
- scatterAsset("underwater-reef/glowing-sea-planets.glb", 8, 1000, 1.5);
+scatterAsset("GLB/Brain_Coral.glb", 495, 14800, 7, 0, 0);
 
- scatterAsset("underwater-reef/sunken-coral-airplane.glb", 2, 1800, 2);
+scatterAsset("GLB/Kelp_Tall.glb", 500, 12000, 5, 0, 0);
 
-  scatterAsset("underwater-reef/coral-throne-room.glb", 1, 1400, 2.5);
+scatterAsset("GLB/Sea_Fan.glb", 530, 14500, 7, 0, 0);
 
-  scatterAsset("underwater-reef/mermaid-grotto.glb", 1, 1400, 2);
+scatterAsset("GLB/Seagrass_Clump.glb", 405, 15050, 5, 0,0);
 
-  scatterAsset("underwater-reef/sunken-pirate-shipwreck.glb", 1, 1800, 2);
+scatterAsset("GLB/Coral_Cluster.glb", 500, 14800, 7, 0, 0);
 
-  scatterAsset("underwater-reef/sunken-temple-ruines.glb", 1, 1400, 2);
+scatterAsset("GLB/Plate_Coral.glb", 497, 14000, 7, 0, 0);
 
-scatterAsset("underwater-reef/undersea-submarine-dock.glb", 1, 1400, 2);
+scatterAsset("GLB/Tube_Sponges.glb", 500, 15000, 6, 0, 0);
 
-scatterAsset("underwater-reef/undersea-anchor-set.glb", 5, 1200, 1.5);
+scatterAsset("GLB/Anemone.glb", 430, 14300, 6, 0, 0);
 
-scatterAsset("underwater-reef/sunken-treasure-set.glb", 8, 1200, 1.5);
+scatterAsset("GLB/Sea_Urchin.glb", 502, 14500, 7, 0, 0);
 
-scatterAsset("underwater-reef/coral-checkpoint-ring.glb", 3, 1400, 2);
+scatterAsset("GLB/Shell_Set.glb", 500,14900, 8, 0, 0);
+
+scatterAsset("GLB/Amphora_Pair.glb", 500, 14550, 4, 500, 300);
+
+scatterAsset("GLB/Barrel.glb", 440, 15050, 4, 500, 300);
+
+scatterAsset("GLB/Cannon.glb", 525, 15200, 3, 500, 300);
+
+scatterAsset("GLB/Diving_Helmet.glb", 504, 15700, 4, 500, 300);
+
+scatterAsset("GLB/Message_Bottle.glb", 505, 15600, 4, 500, 300);
+
+scatterAsset("GLB/Rock_Cluster_Small.glb", 502, 14800, 6, 0, 0);
+
+scatterAsset("GLB/Broken_Mast.glb", 505,14500, 3, 500, 300);
+
+scatterAsset("GLB/Anchor.glb", 505, 15500, 3, 500, 300);
+
+scatterAsset("GLB/Treasure_Chest.glb", 500, 14800, 3, 500, 300);
+
+scatterAsset("GLB/Giant_Clam.glb", 409,14300, 4, 0, 0);
+
+scatterAsset("GLB/Sea_Urchin.glb", 505, 14600, 4, 0, 0);
+
+scatterAsset("GLB/Sea_Star.glb",497,15500, 5, 0, 0);
+
+scatterAsset("GLB/Shell_Set.glb", 500, 15200, 4, 0, 0);
 
 
 });
