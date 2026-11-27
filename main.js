@@ -5,6 +5,8 @@ import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
 
 
 const loader = new GLTFLoader();
+let submarine;
+const keys = {};
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(
     75,
@@ -27,6 +29,9 @@ orbitControls.minDistance = 0.1;
 orbitControls.maxDistance = 200;
 
 orbitControls.target.set(0, 0, 0);
+
+orbitControls.enabled = false;
+
 orbitControls.update();
 
 
@@ -148,19 +153,65 @@ scatterAsset("underwater-reef/coral-checkpoint-ring.glb", 3, 1400, 2);
 scene.fog = new THREE.Fog(0x001b2e,100, 1500);
 
 loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
-    const submarine = gltf.scene;
+    submarine = gltf.scene;
+
+     submarine.scale.set(1,1,1);
+    submarine.position.set(0, -10, 0);
+    submarine.rotation.x = Math.PI;
 
     scene.add(submarine);
-    submarine.scale.set(1,1,1);
-    submarine.position.set(0, 10, 0);
+
 
 
 });
 
+window.addEventListener("keydown",(event) => {
+    keys[event.key.toLowerCase()] = true;
+
+});
+
+window.addEventListener("keyup", (event) => {
+    keys[event.key.toLowerCase()] = false;
+});
+
 
 function animate() {
+   if (submarine ) {
+    const speed = 2;
+
+    if (keys["s"]) submarine.position.z += speed;
+     if (keys["w"]) submarine.position.z -= speed;
+
+      if (keys["a"]) submarine.position.x -= speed;
+       if (keys["d"]) submarine.position.x += speed;
+
+       if (keys["arrowright"]) submarine.position.x -= speed;
+       if (keys["arrowleft"]) submarine.position.x += speed;
+
+        if (keys["arrowup"]) submarine.position.y += speed;
+         if (keys["arrowdown"]) submarine.position.y -= speed;
+
+   }
+
+
+
+if (submarine) {
+    const targetPosition = new THREE.Vector3(
+        submarine.position.x,
+        submarine.position.y + 8,
+        submarine.position.z + 25
+    );
+
+    camera.position.copy(targetPosition);
+
+    camera.lookAt(
+        submarine.position.x,
+        submarine.position.y,
+        submarine.position.z
+    );
+}
     requestAnimationFrame(animate);
-    orbitControls.update();
+
     renderer.render(scene, camera);
 }
 
