@@ -5,6 +5,7 @@ import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
 
 
 const swimCreature = [];
+const jellyfish = [];
 const loader = new GLTFLoader();
 
 let submarine;
@@ -194,8 +195,18 @@ function floatAsset(path, count, spread, height, scale) {
                swimCreature.push({
         object:creature,
         speed: 0.5 + Math.random(),
-         direction: Math.random() * Math.PI * 2}
-        );
+         direction: Math.random() * Math.PI * 2,
+        turnSpeed : (Math.random() - 0.5) * 0.4
+    });
+
+    if (path.includes("jellyfish")) {
+        jellyfish.push({
+            object: creature,
+            baseY : creature.position.y,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1 + Math.random()
+        });
+    }
 
         }
 
@@ -263,8 +274,8 @@ function animate() {
       if (keys["a"]) submarine.position.x -= speed;
        if (keys["d"]) submarine.position.x += speed;
 
-       if (keys["arrowright"]) submarine.position.x -= speed;
-       if (keys["arrowleft"]) submarine.position.x += speed;
+       if (keys["arrowleft"]) submarine.position.x -= speed;
+       if (keys["arrowright"]) submarine.position.x += speed;
 
         if (keys["arrowup"]) submarine.position.y += speed;
          if (keys["arrowdown"]) submarine.position.y -= speed;
@@ -297,11 +308,21 @@ if (submarine) {
 
     swimCreature.forEach((fish) => {
 
+        fish.direction += fish.turnSpeed * 0.016;
+
+
         fish.object.position.x += 
-        Math.cos(fish.direction) * fish.speed * delta * 60;
+        Math.cos(fish.direction) * fish.speed ;
 
         fish.object.position.z += 
-        Math.sin(fish.direction) * fish.speed * delta * 60;
+        Math.sin(fish.direction) * fish.speed;
+
+        fish.object.rotation.y = fish.direction;
+    });
+    jellyfish.forEach((jelly) =>{ 
+
+        jelly.object.position.y = 
+        jelly.baseY + Math.sin(Date.now()* 0.001 * jelly.speed + jelly.phase) * 5;
     });
 }
 
