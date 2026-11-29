@@ -10,6 +10,11 @@ const loader = new GLTFLoader();
 
 let submarine;
 const keys = {};
+
+let cameraMode = 1;
+ cameraMode = 2;
+ cameraMode = 3;
+
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(
     75,
@@ -257,6 +262,10 @@ loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
 window.addEventListener("keydown",(event) => {
     keys[event.key.toLowerCase()] = true;
 
+ if (event.key === "1") cameraMode = 1;
+if (event.key === "2") cameraMode = 2;
+if (event.key === "3") cameraMode = 3;
+
 });
 
 window.addEventListener("keyup", (event) => {
@@ -264,23 +273,33 @@ window.addEventListener("keyup", (event) => {
 });
 
 
+
 function animate() {
    if (submarine ) {
     const speed = 2;
 
-    if (keys["s"]) submarine.position.z += speed;
-     if (keys["w"]) submarine.position.z -= speed;
+    if (keys["s"]) submarine.translateZ(-speed);
+     if (keys["w"]) submarine.translateZ(speed);
 
-      if (keys["a"]) submarine.position.x -= speed;
-       if (keys["d"]) submarine.position.x += speed;
+      if (keys["d"]) {
+         submarine.rotation.y += 0.03;
+         submarine.rotation.z = -0.15;
+      }
+
+       if (keys["a"]) {submarine.rotation.y -= 0.03;
+        submarine.rotation.z = 0.15}
 
        if (keys["arrowleft"]) submarine.position.x -= speed;
        if (keys["arrowright"]) submarine.position.x += speed;
 
-        if (keys["arrowup"]) submarine.position.y += speed;
-         if (keys["arrowdown"]) submarine.position.y -= speed;
+        if (keys["arrowup"]) submarine.rotation.x += 0.02;
+         if (keys["arrowdown"]) submarine.rotation.x -= 0.02;
 
-   }
+         if (!keys["a"] && !keys["d"]) {
+            submarine.rotation.z *= 0.95;
+         }
+
+   };
 
 
 
@@ -290,15 +309,55 @@ if (submarine) {
         submarine.position.y + 8,
         submarine.position.z + 25
     );
+     if (cameraMode === 1) {
 
-    camera.position.copy(targetPosition);
+        camera.position.set(
 
-    camera.lookAt(
-        submarine.position.x,
-        submarine.position.y,
-        submarine.position.z
-    );
+            submarine.position.x,
+            submarine.position.y + 8,
+            submarine.position.z + 25,
+
+        );
+
+        camera.lookAt(
+            submarine.position.x,
+            submarine.position.y,
+            submarine.position.z,
+        );
+    } else if (cameraMode === 2) {
+
+        camera.position.set(
+
+            submarine.position.x,
+            submarine.position.y + 3,
+            submarine.position.z + 5,
+
+        );
+
+        camera.lookAt(
+            submarine.position.x,
+            submarine.position.y + 3,
+            submarine.position.z - 30,
+        );
+
+    } else if (cameraMode === 3) {
+
+        camera.position.set(
+
+            submarine.position.x + 40,
+            submarine.position.y + 20,
+            submarine.position.z + 40,
+
+        );
+
+        camera.lookAt(
+            submarine.position.x,
+            submarine.position.y,
+            submarine.position.z,
+        );
+    }
 }
+
     requestAnimationFrame(animate);
 
     renderer.render(scene, camera);
