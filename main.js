@@ -15,6 +15,10 @@ let cameraMode = 1;
  cameraMode = 2;
  cameraMode = 3;
 
+ let  submarineSpeed = 0;
+ const acceleration = 0.02;
+ const maxSpeed = 2;
+
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(
     75,
@@ -278,8 +282,16 @@ function animate() {
    if (submarine ) {
     const speed = 2;
 
-    if (keys["s"]) submarine.translateZ(-speed);
-     if (keys["w"]) submarine.translateZ(speed);
+    if (keys["s"]) {submarineSpeed += acceleration;}
+     if (keys["w"]) {submarineSpeed -= acceleration; }
+
+         submarineSpeed = THREE.MathUtils.clamp(
+            submarineSpeed,
+            -maxSpeed,
+            maxSpeed
+         );
+
+         submarine.translateZ(-submarineSpeed);
 
       if (keys["d"]) {
          submarine.rotation.y += 0.03;
@@ -297,6 +309,10 @@ function animate() {
 
          if (!keys["a"] && !keys["d"]) {
             submarine.rotation.z *= 0.95;
+         }
+
+         if (!keys["w"] && !keys["s"]) {
+            submarineSpeed *= 0.98;
          }
 
    };
