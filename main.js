@@ -4,7 +4,9 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/
 import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js";
 
 
+const swimCreature = [];
 const loader = new GLTFLoader();
+
 let submarine;
 const keys = {};
 const scene = new THREE.Scene();
@@ -152,6 +154,18 @@ scatterAsset("GLB/Table_Coral.glb", 25, 800, 7, 0, 0);
 scatterAsset("GLB/Kelp_Tall.glb", 30, 800, 5, 0, 0);
 scatterAsset("GLB/Seagrass_Clump.glb", 40, 800, 5, 0, 0);
 
+scatterAsset("GLB/Crab.glb", 35,  15000,  8 , 0, 0);
+
+scatterAsset("GLB/Sea_Star.glb", 40, 15000 , 5,0,0 );
+
+scatterAsset("GLB/Sea_Urchin.glb", 35, 15000, 5, 0, 0);
+
+scatterAsset("GLB/Giant_Clam.glb", 20, 15000, 6, 0, 0);
+
+scatterAsset("GLB/Sea_Fan.glb", 30, 15000, 7, 0, 0);
+
+scatterAsset("GLB/Anemone.glb", 35, 15000, 6, 0, 0);
+
 
 });
 
@@ -160,7 +174,7 @@ function floatAsset(path, count, spread, height, scale) {
     loader.load(path, (gltf) => {
 
         const original = gltf.scene;
-
+        
         for (let i = 0; i < count; i++) {
 
             const creature = original.clone(true);
@@ -176,6 +190,13 @@ function floatAsset(path, count, spread, height, scale) {
             creature.rotation.y = Math.random() * Math.PI * 2;
 
             scene.add(creature);
+
+               swimCreature.push({
+        object:creature,
+        speed: 0.5 + Math.random(),
+         direction: Math.random() * Math.PI * 2}
+        );
+
         }
 
 
@@ -188,18 +209,23 @@ function floatAsset(path, count, spread, height, scale) {
 
 }
 
-floatAsset("GLB/Fish_School.glb", 20, 15000, -30, 10);
+floatAsset("GLB/Fish_School.glb", 50, 15000, -30, 10);
 
-floatAsset("GLB/Jellyfish.glb", 12, 15000, -50, 8 );
+floatAsset("GLB/Fish_Blue.glb", 50, 15000, -30, 10);
 
-floatAsset("GLB/Manta_Ray.glb" , 4 ,  15000, -100, 10);
+floatAsset("GLB/Fish_Yellow.glb", 50, 15000, -30, 10);
 
-floatAsset("GLB/Sea_Turtle.glb", 8, 15000, -40, 9);
+floatAsset("GLB/Fish_Striped.glb", 50, 15000, -30, 10);
 
-floatAsset("GLB/Octopus.glb", 6, 15000, -30, 8);
+floatAsset("GLB/Jellyfish.glb", 35, 15000, -50, 8);
 
-floatAsset("GLB/Seahorse.glb", 10, 15000, -20, 8);
+floatAsset("GLB/Manta_Ray.glb", 12, 15000, -100, 10);
 
+floatAsset("GLB/Sea_Turtle.glb", 22, 15000, -40, 9);
+
+floatAsset("GLB/Octopus.glb", 18, 15000, -30, 8);
+
+floatAsset("GLB/Seahorse.glb",35, 15000, -20, 8);
 
 
 scene.fog = new THREE.Fog(0x001b2e,100, 1500);
@@ -265,6 +291,18 @@ if (submarine) {
     requestAnimationFrame(animate);
 
     renderer.render(scene, camera);
+
+
+    const  delta = 0.016;
+
+    swimCreature.forEach((fish) => {
+
+        fish.object.position.x += 
+        Math.cos(fish.direction) * fish.speed * delta * 60;
+
+        fish.object.position.z += 
+        Math.sin(fish.direction) * fish.speed * delta * 60;
+    });
 }
 
 animate();
