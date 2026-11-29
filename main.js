@@ -132,66 +132,74 @@ function scatterAsset(path, count, spread, baseScale, centerX = 0, centerZ = 0) 
                 }
             }
 
-            console.log("Loaded:", path);
-        }, undefined, (error) => {
-            console.error("Asset loading failed:", path, error);
+    
         });
 
 }
 
 
-scatterAsset("GLB/Rock_Cluster_Large.glb", 500, 15800, 8, 0, 0);
 
-scatterAsset("GLB/Staghorn_Coral.glb", 520, 15000, 8, 0, 0);
+scatterAsset("GLB/Rock_Cluster_Large.glb", 35, 800, 8, 0, 0);
+scatterAsset("GLB/Rock_Cluster_Small.glb", 45, 800, 6, 0, 0);
 
-scatterAsset("GLB/Brain_Coral.glb", 495, 14800, 7, 0, 0);
 
-scatterAsset("GLB/Kelp_Tall.glb", 500, 12000, 5, 0, 0);
+scatterAsset("GLB/Staghorn_Coral.glb", 35, 800, 8, 0, 0);
+scatterAsset("GLB/Brain_Coral.glb", 30, 800, 7, 0, 0);
+scatterAsset("GLB/Coral_Cluster.glb", 30, 800, 7, 0, 0);
+scatterAsset("GLB/Table_Coral.glb", 25, 800, 7, 0, 0);
 
-scatterAsset("GLB/Sea_Fan.glb", 530, 14500, 7, 0, 0);
 
-scatterAsset("GLB/Seagrass_Clump.glb", 405, 15050, 5, 0,0);
-
-scatterAsset("GLB/Coral_Cluster.glb", 500, 14800, 7, 0, 0);
-
-scatterAsset("GLB/Plate_Coral.glb", 497, 14000, 7, 0, 0);
-
-scatterAsset("GLB/Tube_Sponges.glb", 500, 15000, 6, 0, 0);
-
-scatterAsset("GLB/Anemone.glb", 430, 14300, 6, 0, 0);
-
-scatterAsset("GLB/Sea_Urchin.glb", 502, 14500, 7, 0, 0);
-
-scatterAsset("GLB/Shell_Set.glb", 500,14900, 8, 0, 0);
-
-scatterAsset("GLB/Amphora_Pair.glb", 500, 14550, 4, 500, 300);
-
-scatterAsset("GLB/Barrel.glb", 440, 15050, 4, 500, 300);
-
-scatterAsset("GLB/Cannon.glb", 525, 15200, 3, 500, 300);
-
-scatterAsset("GLB/Diving_Helmet.glb", 504, 15700, 4, 500, 300);
-
-scatterAsset("GLB/Message_Bottle.glb", 505, 15600, 4, 500, 300);
-
-scatterAsset("GLB/Rock_Cluster_Small.glb", 502, 14800, 6, 0, 0);
-
-scatterAsset("GLB/Broken_Mast.glb", 505,14500, 3, 500, 300);
-
-scatterAsset("GLB/Anchor.glb", 505, 15500, 3, 500, 300);
-
-scatterAsset("GLB/Treasure_Chest.glb", 500, 14800, 3, 500, 300);
-
-scatterAsset("GLB/Giant_Clam.glb", 409,14300, 4, 0, 0);
-
-scatterAsset("GLB/Sea_Urchin.glb", 505, 14600, 4, 0, 0);
-
-scatterAsset("GLB/Sea_Star.glb",497,15500, 5, 0, 0);
-
-scatterAsset("GLB/Shell_Set.glb", 500, 15200, 4, 0, 0);
+scatterAsset("GLB/Kelp_Tall.glb", 30, 800, 5, 0, 0);
+scatterAsset("GLB/Seagrass_Clump.glb", 40, 800, 5, 0, 0);
 
 
 });
+
+function floatAsset(path, count, spread, height, scale) {
+
+    loader.load(path, (gltf) => {
+
+        const original = gltf.scene;
+
+        for (let i = 0; i < count; i++) {
+
+            const creature = original.clone(true);
+
+            creature.position.set(
+                (Math.random() - 0.5) * spread,
+                height + Math.random() * 100,
+                (Math.random() - 0.5) * spread
+            );
+
+            creature.scale.multiplyScalar(scale);
+
+            creature.rotation.y = Math.random() * Math.PI * 2;
+
+            scene.add(creature);
+        }
+
+
+
+    })
+
+
+
+
+
+}
+
+floatAsset("GLB/Fish_School.glb", 20, 15000, -30, 10);
+
+floatAsset("GLB/Jellyfish.glb", 12, 15000, -50, 8 );
+
+floatAsset("GLB/Manta_Ray.glb" , 4 ,  15000, -100, 10);
+
+floatAsset("GLB/Sea_Turtle.glb", 8, 15000, -40, 9);
+
+floatAsset("GLB/Octopus.glb", 6, 15000, -30, 8);
+
+floatAsset("GLB/Seahorse.glb", 10, 15000, -20, 8);
+
 
 
 scene.fog = new THREE.Fog(0x001b2e,100, 1500);
