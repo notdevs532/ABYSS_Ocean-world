@@ -20,6 +20,37 @@ let cameraMode = 1;
  const maxSpeed = 2;
 
 const scene = new THREE.Scene();
+
+const missionObjectives = [
+    {name: "	Marine Life Observation", completed: false},
+    {name: "	Coral Ecosystem Survey", completed: false},
+    {name:"	Deep Trench Exploration",  completed: false}
+
+];
+
+function upadateMission() {
+
+    const objectivesElements = document.querySelectorAll("#missionObjectives div");
+
+    let completedCount = 0;
+
+    missionObjectives.forEach((objective, index) => {
+
+        if(objective.completed) {
+            completedCount++;
+}
+
+    objectivesElements[index].textContent = 
+    (objective.completed ? "✓ " : "○ ") + objective.name;
+
+});
+
+document.getElementById("missionProgression").textContent =
+        `Progress: ${completedCount} / 3`;
+}
+
+upadateMission();
+
 const camera = new THREE.PerspectiveCamera(
     75,
     window.innerWidth / window.innerHeight,
@@ -92,7 +123,7 @@ loader.load("underwater-reef/ABYSS_seafloor_terrain.glb", (gltf) => {
         }
     });
 
-    mainfloor.position.set(0, 100, 0);
+    mainfloor.position.set(0, -699, 0);
     mainfloor.scale.set(10, 10, 10);
     scene.add(mainfloor);
 
@@ -150,31 +181,56 @@ function scatterAsset(path, count, spread, baseScale, centerX = 0, centerZ = 0) 
 }
 
 
+scatterAsset("GLB/Rock_Cluster_Large.glb", 500, 15800, 8, 0, 0);
 
-scatterAsset("GLB/Rock_Cluster_Large.glb", 35, 800, 8, 0, 0);
-scatterAsset("GLB/Rock_Cluster_Small.glb", 45, 800, 6, 0, 0);
+scatterAsset("GLB/Staghorn_Coral.glb", 520, 15000, 8, 0, 0);
 
+scatterAsset("GLB/Brain_Coral.glb", 495, 14800, 7, 0, 0);
 
-scatterAsset("GLB/Staghorn_Coral.glb", 35, 800, 8, 0, 0);
-scatterAsset("GLB/Brain_Coral.glb", 30, 800, 7, 0, 0);
-scatterAsset("GLB/Coral_Cluster.glb", 30, 800, 7, 0, 0);
-scatterAsset("GLB/Table_Coral.glb", 25, 800, 7, 0, 0);
+scatterAsset("GLB/Kelp_Tall.glb", 500, 12000, 5, 0, 0);
 
+scatterAsset("GLB/Sea_Fan.glb", 530, 14500, 7, 0, 0);
 
-scatterAsset("GLB/Kelp_Tall.glb", 30, 800, 5, 0, 0);
-scatterAsset("GLB/Seagrass_Clump.glb", 40, 800, 5, 0, 0);
+scatterAsset("GLB/Seagrass_Clump.glb", 405, 15050, 5, 0,0);
 
-scatterAsset("GLB/Crab.glb", 35,  15000,  8 , 0, 0);
+scatterAsset("GLB/Coral_Cluster.glb", 500, 14800, 7, 0, 0);
 
-scatterAsset("GLB/Sea_Star.glb", 40, 15000 , 5,0,0 );
+scatterAsset("GLB/Plate_Coral.glb", 497, 14000, 7, 0, 0);
 
-scatterAsset("GLB/Sea_Urchin.glb", 35, 15000, 5, 0, 0);
+scatterAsset("GLB/Tube_Sponges.glb", 500, 15000, 6, 0, 0);
 
-scatterAsset("GLB/Giant_Clam.glb", 20, 15000, 6, 0, 0);
+scatterAsset("GLB/Anemone.glb", 430, 14300, 6, 0, 0);
 
-scatterAsset("GLB/Sea_Fan.glb", 30, 15000, 7, 0, 0);
+scatterAsset("GLB/Sea_Urchin.glb", 502, 14500, 7, 0, 0);
 
-scatterAsset("GLB/Anemone.glb", 35, 15000, 6, 0, 0);
+scatterAsset("GLB/Shell_Set.glb", 500,14900, 8, 0, 0);
+
+scatterAsset("GLB/Amphora_Pair.glb", 500, 14550, 4, 500, 300);
+
+scatterAsset("GLB/Barrel.glb", 440, 15050, 4, 500, 300);
+
+scatterAsset("GLB/Cannon.glb", 525, 15200, 3, 500, 300);
+
+scatterAsset("GLB/Diving_Helmet.glb", 504, 15700, 4, 500, 300);
+
+scatterAsset("GLB/Message_Bottle.glb", 505, 15600, 4, 500, 300);
+
+scatterAsset("GLB/Rock_Cluster_Small.glb", 502, 14800, 6, 0, 0);
+
+scatterAsset("GLB/Broken_Mast.glb", 505,14500, 3, 500, 300);
+
+scatterAsset("GLB/Anchor.glb", 505, 15500, 3, 500, 300);
+
+scatterAsset("GLB/Treasure_Chest.glb", 500, 14800, 3, 500, 300);
+
+scatterAsset("GLB/Giant_Clam.glb", 409,14300, 4, 0, 0);
+
+scatterAsset("GLB/Sea_Urchin.glb", 505, 14600, 4, 0, 0);
+
+scatterAsset("GLB/Sea_Star.glb",497,15500, 5, 0, 0);
+
+scatterAsset("GLB/Shell_Set.glb", 500, 15200, 4, 0, 0);
+
 
 
 });
@@ -254,10 +310,11 @@ loader.load("underwater-reef/yellow-submarine.glb", (gltf) => {
     submarine = gltf.scene;
 
      submarine.scale.set(1,1,1);
-    submarine.position.set(0, -10, 0);
-    submarine.rotation.x = Math.PI;
+    submarine.position.set(0, 0, 0);
+    submarine.rotation.set(0, 10000.10, 0);
 
     scene.add(submarine);
+
 
 
 
@@ -270,11 +327,21 @@ window.addEventListener("keydown",(event) => {
 if (event.key === "2") cameraMode = 2;
 if (event.key === "3") cameraMode = 3;
 
+if ( event.key.toLowerCase() === "p" &&  submarine) {
+
+    console.log("Checkpoint:",
+          "X:", submarine.position.x.toFixed(1),
+        "Z:", submarine.position.z.toFixed(1)
+    );
+
+}
+
 });
 
 window.addEventListener("keyup", (event) => {
     keys[event.key.toLowerCase()] = false;
 });
+
 
 
 
@@ -291,7 +358,6 @@ function animate() {
             maxSpeed
          );
 
-         submarine.translateZ(-submarineSpeed);
 
       if (keys["d"]) {
          submarine.rotation.y += 0.03;
@@ -315,8 +381,20 @@ function animate() {
             submarineSpeed *= 0.98;
          }
 
+         submarine.translateZ(-submarineSpeed);
+
+
+         document.getElementById("speedIndicater").textContent =
+         "SPEED:" + Math.abs(submarineSpeed).toFixed(2);
+
+           const depth = Math.max(0, -submarine.position.y);
+
+   document.querySelector("#depthDis h2").textContent =
+     depth.toFixed(1) + " m";
+
    };
 
+ 
 
 
 if (submarine) {
