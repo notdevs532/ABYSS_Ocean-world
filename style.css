@@ -59,7 +59,7 @@ html, body {
 
 #missionPanel {
     position: fixed;
-    top: 100px;
+    top: 25px;
     left: 25px;
     width: 300px;
     padding: 20px;

@@ -21,35 +21,7 @@ let cameraMode = 1;
 
 const scene = new THREE.Scene();
 
-const missionObjectives = [
-    {name: "	Marine Life Observation", completed: false},
-    {name: "	Coral Ecosystem Survey", completed: false},
-    {name:"	Deep Trench Exploration",  completed: false}
 
-];
-
-function upadateMission() {
-
-    const objectivesElements = document.querySelectorAll("#missionObjectives div");
-
-    let completedCount = 0;
-
-    missionObjectives.forEach((objective, index) => {
-
-        if(objective.completed) {
-            completedCount++;
-}
-
-    objectivesElements[index].textContent = 
-    (objective.completed ? "✓ " : "○ ") + objective.name;
-
-});
-
-document.getElementById("missionProgression").textContent =
-        `Progress: ${completedCount} / 3`;
-}
-
-upadateMission();
 
 const camera = new THREE.PerspectiveCamera(
     75,
@@ -181,55 +153,55 @@ function scatterAsset(path, count, spread, baseScale, centerX = 0, centerZ = 0) 
 }
 
 
-scatterAsset("GLB/Rock_Cluster_Large.glb", 500, 15800, 8, 0, 0);
+scatterAsset("GLB/Rock_Cluster_Large.glb", 300, 15800, 8, 0, 0);
 
-scatterAsset("GLB/Staghorn_Coral.glb", 520, 15000, 8, 0, 0);
+scatterAsset("GLB/Staghorn_Coral.glb", 320, 15000, 8, 0, 0);
 
-scatterAsset("GLB/Brain_Coral.glb", 495, 14800, 7, 0, 0);
+scatterAsset("GLB/Brain_Coral.glb", 300, 14800, 7, 0, 0);
 
-scatterAsset("GLB/Kelp_Tall.glb", 500, 12000, 5, 0, 0);
+scatterAsset("GLB/Kelp_Tall.glb", 300, 12000, 5, 0, 0);
 
-scatterAsset("GLB/Sea_Fan.glb", 530, 14500, 7, 0, 0);
+scatterAsset("GLB/Sea_Fan.glb", 310, 14500, 7, 0, 0);
 
-scatterAsset("GLB/Seagrass_Clump.glb", 405, 15050, 5, 0,0);
+scatterAsset("GLB/Seagrass_Clump.glb", 305, 15050, 5, 0,0);
 
-scatterAsset("GLB/Coral_Cluster.glb", 500, 14800, 7, 0, 0);
+scatterAsset("GLB/Coral_Cluster.glb", 335, 14800, 7, 0, 0);
 
-scatterAsset("GLB/Plate_Coral.glb", 497, 14000, 7, 0, 0);
+scatterAsset("GLB/Plate_Coral.glb", 357, 14000, 7, 0, 0);
 
-scatterAsset("GLB/Tube_Sponges.glb", 500, 15000, 6, 0, 0);
+scatterAsset("GLB/Tube_Sponges.glb", 390, 15000, 6, 0, 0);
 
-scatterAsset("GLB/Anemone.glb", 430, 14300, 6, 0, 0);
+scatterAsset("GLB/Anemone.glb", 230, 14300, 6, 0, 0);
 
-scatterAsset("GLB/Sea_Urchin.glb", 502, 14500, 7, 0, 0);
+scatterAsset("GLB/Sea_Urchin.glb", 302, 14500, 7, 0, 0);
 
-scatterAsset("GLB/Shell_Set.glb", 500,14900, 8, 0, 0);
+scatterAsset("GLB/Shell_Set.glb", 300,14900, 8, 0, 0);
 
-scatterAsset("GLB/Amphora_Pair.glb", 500, 14550, 4, 500, 300);
+scatterAsset("GLB/Amphora_Pair.glb", 300, 14550, 4, 500, 300);
 
-scatterAsset("GLB/Barrel.glb", 440, 15050, 4, 500, 300);
+scatterAsset("GLB/Barrel.glb", 320, 15050, 4, 500, 300);
 
-scatterAsset("GLB/Cannon.glb", 525, 15200, 3, 500, 300);
+scatterAsset("GLB/Cannon.glb", 325, 15200, 3, 500, 300);
 
-scatterAsset("GLB/Diving_Helmet.glb", 504, 15700, 4, 500, 300);
+scatterAsset("GLB/Diving_Helmet.glb", 304, 15700, 4, 500, 300);
 
-scatterAsset("GLB/Message_Bottle.glb", 505, 15600, 4, 500, 300);
+scatterAsset("GLB/Message_Bottle.glb", 305, 15600, 4, 500, 300);
 
-scatterAsset("GLB/Rock_Cluster_Small.glb", 502, 14800, 6, 0, 0);
+scatterAsset("GLB/Rock_Cluster_Small.glb", 302, 14800, 6, 0, 0);
 
-scatterAsset("GLB/Broken_Mast.glb", 505,14500, 3, 500, 300);
+scatterAsset("GLB/Broken_Mast.glb", 305,14500, 3, 500, 300);
 
-scatterAsset("GLB/Anchor.glb", 505, 15500, 3, 500, 300);
+scatterAsset("GLB/Anchor.glb", 305, 15500, 3, 500, 300);
 
-scatterAsset("GLB/Treasure_Chest.glb", 500, 14800, 3, 500, 300);
+scatterAsset("GLB/Treasure_Chest.glb", 320, 14800, 3, 500, 300);
 
-scatterAsset("GLB/Giant_Clam.glb", 409,14300, 4, 0, 0);
+scatterAsset("GLB/Giant_Clam.glb", 309,14300, 4, 0, 0);
 
-scatterAsset("GLB/Sea_Urchin.glb", 505, 14600, 4, 0, 0);
+scatterAsset("GLB/Sea_Urchin.glb", 305, 14600, 4, 0, 0);
 
-scatterAsset("GLB/Sea_Star.glb",497,15500, 5, 0, 0);
+scatterAsset("GLB/Sea_Star.glb",297,15500, 5, 0, 0);
 
-scatterAsset("GLB/Shell_Set.glb", 500, 15200, 4, 0, 0);
+scatterAsset("GLB/Shell_Set.glb", 300, 15200, 4, 0, 0);
 
 
 
